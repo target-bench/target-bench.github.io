@@ -2,8 +2,6 @@
   "backbone": "vggt_omega",
   "generated_at": "2026-08-12 15:15 CST",
   "num_segments": 125,
-  "source_run": "/data/dingrui/output/target-bench/vggt_omega/full_run_20260812_1510/final",
-  "legacy_source_run": "/hyperai/home/target-bench/evaluation_results",
   "rows": [
     {
       "model": "gt_videos",
@@ -15,6 +13,31 @@
       "miss_rate_mean": 0.0,
       "se_mean": 0.9523040087976575,
       "ac_mean": 1.0
+    },
+    {
+      "model": "VWA-World",
+      "num_segments": 125,
+      "num_valid": 125,
+      "overall_score_mean": 0.5259266699506625,
+      "ade_mean": 0.35616628267536,
+      "fde_mean": 0.7886816562346027,
+      "miss_rate_mean": 5.9185263047268375,
+      "se_mean": 0.4427197663661994,
+      "ac_mean": 0.8808031873904557,
+      "organization": "x-era.ai",
+      "tags": [
+        {
+          "label": "5-sample consensus",
+          "url": "https://github.com/TUM-AVS/target-bench/issues/3#issue-6034726882"
+        }
+      ],
+      "note": "picks 1 of 5 generated videos per scene, GT-free; built on wan2.2-ti2v-5B-F-D",
+      "links": {
+        "submission": "https://github.com/TUM-AVS/target-bench/issues/3",
+        "videos": "https://huggingface.co/datasets/kirin030/target-bench-submission"
+      },
+      "submitted": "2026-10-26",
+      "evaluated": "2026-11-25"
     },
     {
       "model": "wan2.2-ti2v-5B-F-D",
@@ -173,5 +196,6 @@
       "se_mean": 0.00024762777928921285,
       "ac_mean": 1.0
     }
-  ]
+  ],
+  "updated": "2026-11-25"
 }
