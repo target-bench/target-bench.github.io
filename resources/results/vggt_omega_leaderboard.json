@@ -24,16 +24,13 @@
       "miss_rate_mean": 5.9185263047268375,
       "se_mean": 0.4427197663661994,
       "ac_mean": 0.8808031873904557,
-      "organization": "x-era.ai",
       "tags": [
         {
           "label": "5-sample consensus",
           "url": "https://github.com/TUM-AVS/target-bench/issues/3#issue-6034726882"
         }
       ],
-      "note": "picks 1 of 5 generated videos per scene, GT-free; built on wan2.2-ti2v-5B-F-D",
       "links": {
-        "submission": "https://github.com/TUM-AVS/target-bench/issues/3",
         "videos": "https://huggingface.co/datasets/kirin030/target-bench-submission"
       },
       "submitted": "2026-10-26",
