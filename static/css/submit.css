@@ -1,0 +1,534 @@
+/*
+ * Submission pre-check page (submit.html).
+ * Builds on style.css and reuses the site's palette: orange #e65318 / #c84612,
+ * peach accents #f4a17c / #ffe9d6, dark pills #363636, text #4a4a4a.
+ */
+
+.submit-header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.submit-header .title-section {
+    margin-bottom: 1.25rem;
+}
+
+.title-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: inherit;
+}
+
+.submit-lede {
+    max-width: 720px;
+    margin: 1rem auto 0;
+    color: #6a7784;
+    font-size: 1rem;
+}
+
+.submit-header .links a {
+    width: auto;
+    min-width: 125px;
+}
+
+.submit-main {
+    max-width: 1140px;
+    margin-bottom: 3rem;
+}
+
+/* Step bar */
+.submit-steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.4rem;
+    margin: 0 0 1.5rem;
+    padding: 0.85rem 1rem;
+    list-style: none;
+    border: 1px solid #ffd1bc;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #fff8f2, #ffeddf 58%, #ffe2cf);
+    color: #6e4b3c;
+    font-size: 0.9rem;
+}
+
+.submit-steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.submit-steps li span {
+    display: inline-grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 1px solid #f4a17c;
+    border-radius: 999px;
+    background: #fff;
+    color: #c84612;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.submit-steps li.is-current {
+    color: #c84612;
+    font-weight: 700;
+}
+
+.submit-steps li.is-current span {
+    border-color: #e65318;
+    background: #e65318;
+    color: #fff;
+}
+
+/* Layout */
+.submit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.submit-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.submit-card {
+    min-width: 0;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.1), 0 0 0 1px rgba(10, 10, 10, 0.04);
+}
+
+.submit-card h3 {
+    margin: 0 0 1rem;
+    color: #363636;
+    font-size: 1.2rem;
+}
+
+.submit-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.submit-card-head h3 {
+    margin: 0;
+}
+
+.submit-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Fields */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: 1rem;
+    min-width: 0;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.field-label {
+    color: #363636;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.field-label em,
+.declarations legend em {
+    color: #e65318;
+    font-style: normal;
+}
+
+.optional {
+    color: #7a7a7a;
+    font-weight: 400;
+}
+
+.field-help {
+    color: #6a7784;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.field-help code,
+.submit-card code {
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    background: #f5f5f5;
+    color: #8a4b12;
+    font-size: 0.8em;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    background: #fff;
+    color: #363636;
+    font: inherit;
+    font-size: 0.95rem;
+}
+
+.field textarea {
+    resize: vertical;
+    font-family: 'Noto Sans', sans-serif;
+}
+
+#f-results {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #f4a17c;
+    outline: 2px solid rgba(230, 83, 24, 0.25);
+    outline-offset: 0;
+}
+
+.declarations {
+    margin: 1.5rem 0 0;
+    padding: 1rem 0 0;
+    border: 0;
+    border-top: 1px solid #f0f0f0;
+}
+
+.declarations legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    color: #363636;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 0.7rem;
+    color: #4a4a4a;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.check input {
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-top: 0.2rem;
+    accent-color: #e65318;
+}
+
+/* Buttons */
+.form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.primary-btn,
+.ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    font: inherit;
+    font-family: 'Google Sans', sans-serif;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.primary-btn {
+    border: 1px solid #e65318;
+    background: #e65318;
+    color: #fff;
+}
+
+.primary-btn:hover,
+.primary-btn:focus-visible {
+    border-color: #c84612;
+    background: #c84612;
+    color: #fff;
+}
+
+.primary-btn:disabled,
+.primary-btn.is-disabled {
+    border-color: #f4a17c;
+    background: #f4a17c;
+    color: #fff;
+    cursor: not-allowed;
+}
+
+.ghost-btn {
+    border: 1px solid #dbdbdb;
+    background: #fff;
+    color: #363636;
+    font-size: 0.88rem;
+}
+
+.ghost-btn:hover,
+.ghost-btn:focus-visible {
+    border-color: #f4a17c;
+    color: #c84612;
+}
+
+/* Report */
+.report-status {
+    margin: 0 0 1rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.report-status.is-idle,
+.report-status.is-busy {
+    background: #f5f5f5;
+    color: #4a4a4a;
+}
+
+.report-status.is-pass {
+    background: #e9f7ef;
+    color: #1d6b3f;
+}
+
+.report-status.is-fail {
+    background: #fdecea;
+    color: #a12b1f;
+}
+
+.report-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.check-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.6rem;
+    row-gap: 0.15rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #f0f0f0;
+    border-left: 3px solid #b5b5b5;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.check-item > strong {
+    color: #363636;
+}
+
+.check-item > span:not(.check-badge) {
+    grid-column: 1 / -1;
+    color: #4a4a4a;
+}
+
+.check-item .check-badge + strong {
+    align-self: center;
+}
+
+.check-item .check-badge ~ span {
+    grid-column: 2;
+}
+
+.check-badge {
+    align-self: center;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.check-hint {
+    color: #7a5a48 !important;
+    font-size: 0.8rem;
+}
+
+.check-item.is-pass {
+    border-left-color: #2f9e5f;
+}
+
+.check-item.is-pass .check-badge {
+    background: #e9f7ef;
+    color: #1d6b3f;
+}
+
+.check-item.is-fail {
+    border-left-color: #d0402b;
+    background: #fffafa;
+}
+
+.check-item.is-fail .check-badge {
+    background: #fdecea;
+    color: #a12b1f;
+}
+
+.check-item.is-info {
+    border-left-color: #f4a17c;
+}
+
+.check-item.is-info .check-badge {
+    background: #ffe9d6;
+    color: #8a4b12;
+}
+
+/* Issue card */
+.issue-card {
+    border: 1px dashed #f4a17c;
+    box-shadow: none;
+    background: #fffaf6;
+}
+
+.issue-note {
+    margin: 0;
+    color: #6e4b3c;
+    font-size: 0.9rem;
+}
+
+.issue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.issue-actions[hidden],
+.issue-md[hidden] {
+    display: none;
+}
+
+.issue-md {
+    margin-top: 1rem;
+    border: 1px solid #f0e0d6;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.issue-md summary {
+    padding: 0.55rem 0.8rem;
+    color: #363636;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.issue-md pre {
+    max-height: 360px;
+    margin: 0;
+    padding: 0.8rem;
+    overflow: auto;
+    border-top: 1px solid #f0e0d6;
+    color: #363636;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.submit-footnote {
+    margin: 2rem auto 0;
+    max-width: 820px;
+    color: #6a7784;
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.submit-footnote a {
+    color: #c84612;
+}
+
+@media (max-width: 900px) {
+    .submit-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .submit-header {
+        padding: 2rem 1rem 1rem;
+    }
+
+    .submit-header .title-row-1 .title-highlight {
+        font-size: 2rem;
+    }
+
+    .submit-header .title-icon {
+        height: 48px;
+    }
+
+    .submit-header .title-row-2 {
+        font-size: 1.4rem;
+    }
+
+    .submit-header .links {
+        gap: 10px;
+    }
+
+    .submit-header .links a {
+        min-width: 0;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    .submit-main {
+        padding: 0 1rem;
+    }
+
+    .submit-steps {
+        justify-content: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .submit-card {
+        padding: 1.1rem;
+    }
+
+    .field-row,
+    .form-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .submit-examples,
+    .submit-examples .ghost-btn {
+        width: 100%;
+    }
+}

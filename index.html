@@ -73,6 +73,7 @@
                     <img src="static/icon/hf-logo.svg" alt="HF" class="hf-icon" width="30" height="30" style="vertical-align: middle;">
                     Dataset
                 </a>
+                <a href="submit.html">📤 Submit</a>
             </div>
         </div>
     </div>
@@ -103,7 +104,7 @@
                         </div>
                         <div class="leaderboard-actions">
                             <span class="backbone-badge">Backbone: VGGT-Omega 1B / 512</span>
-                            <a class="submit-badge" href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener">Submit your results</a>
+                            <a class="submit-badge" href="submit.html">Submit your results</a>
                         </div>
                     </div>
                     <div class="leaderboard-table-wrap">
@@ -126,7 +127,7 @@
                         </table>
                     </div>
                     <p class="leaderboard-note">↑ higher is better; ↓ lower is better. Click a metric header to sort. Ground-truth videos are shown as an unranked reference.</p>
-                    <p class="leaderboard-note">Every entry, including community submissions, is scored by the maintainers from the submitted videos with the official pipeline. Tags and method notes describe the setting as declared by the submitter. <a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener">How to submit</a>.</p>
+                    <p class="leaderboard-note">Every entry, including community submissions, is scored by the maintainers from the submitted videos with the official pipeline. Tags and method notes describe the setting as declared by the submitter. To submit, upload your videos to a public Hugging Face dataset, run the <a href="submit.html">submission pre-check</a>, and open the pre-filled issue it generates (<a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener">how to submit</a>).</p>
                     <aside class="leaderboard-notification" aria-label="Numerical reproducibility note">
                         <strong>Numerical reproducibility.</strong> CUDA and GPU changes can select different kernels and reduction orders; because floating-point arithmetic is not associative, small differences may accumulate through trajectory estimation. With identical videos, extracted frames, code, and weights, our ground-truth WO scores were 0.94759 on H100/cu126, 0.94762 on H100/cu130, and 0.94731 on Blackwell/cu130. This small numerical variation has little impact on model comparisons.
                     </aside>

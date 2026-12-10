@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://huggingface.co; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Submit to the Target-Bench Leaderboard</title>
+    <link rel="icon" type="image/png" href="resources/figs/icon.png">
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/submit.css">
+</head>
+<body>
+    <div class="header submit-header">
+        <div class="title-section">
+            <div class="title-row-1">
+                <a href="./" class="title-home" aria-label="Target-Bench home">
+                    <img src="resources/figs/icon.png" alt="TargetBench Icon" class="title-icon">
+                    <span class="title-highlight">Target-Bench:</span>
+                </a>
+            </div>
+            <div class="title-row-2">Submit to the Leaderboard</div>
+            <p class="submit-lede">Check your videos before you open a submission issue. The check runs in your browser and reads only public Hugging Face metadata: no login, no token, no video download.</p>
+        </div>
+        <div class="links">
+            <a href="./">← Website</a>
+            <a href="./#leaderboard">🏆 Leaderboard</a>
+            <a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">📘 Rules</a>
+        </div>
+    </div>
+
+    <main class="container submit-main">
+        <ol class="submit-steps" aria-label="Submission steps">
+            <li><span>1</span>Upload videos to Hugging Face</li>
+            <li class="is-current"><span>2</span>Pre-check</li>
+            <li><span>3</span>Open the issue</li>
+            <li><span>4</span>We re-score</li>
+            <li><span>5</span>On the board</li>
+        </ol>
+
+        <div class="submit-grid">
+            <form id="submit-form" class="submit-card" novalidate>
+                <div class="submit-card-head">
+                    <h3>1. Submission details</h3>
+                    <div class="submit-examples">
+                        <button type="button" class="ghost-btn" id="demo-pass">Passing demo (offline)</button>
+                        <button type="button" class="ghost-btn" id="demo-fail">Failing example</button>
+                    </div>
+                </div>
+
+                <label class="field">
+                    <span class="field-label">Hugging Face dataset URL <em>*</em></span>
+                    <span class="field-help">Public dataset with 125 <code>&lt;segment&gt;.mp4</code> files (top level or <code>run1/</code>…<code>run3/</code>) or 1–3 <code>.tar</code>/<code>.zip</code> archives.</span>
+                    <input type="url" id="f-dataset" name="dataset" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://huggingface.co/datasets/<user>/<repo>">
+                </label>
+
+                <label class="field">
+                    <span class="field-label">Revision, branch or commit <span class="optional">(optional)</span></span>
+                    <input type="text" id="f-revision" name="revision" maxlength="100" autocomplete="off" spellcheck="false" placeholder="main (always pinned to a 40-character commit SHA)">
+                </label>
+
+                <div class="field-row">
+                    <label class="field">
+                        <span class="field-label">Entry name <em>*</em></span>
+                        <span class="field-help">1–40 characters: A–Z, 0–9, <code>. _ + -</code></span>
+                        <input type="text" id="f-entry" name="entry" maxlength="40" autocomplete="off" spellcheck="false" placeholder="My-World-Model-v1">
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Organization or team <em>*</em></span>
+                        <span class="field-help">Up to 120 characters.</span>
+                        <input type="text" id="f-org" name="organization" maxlength="200" autocomplete="organization" placeholder="Example Robotics Lab">
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span class="field-label">Self-reported results <em>*</em></span>
+                    <span class="field-help">Your row of <code>model_summary_*.csv</code> from <code>python evaluation/evaluate.py --models &lt;your model&gt;</code> (VGGT-Omega backbone), at most 1500 characters.</span>
+                    <textarea id="f-results" name="results" rows="4" spellcheck="false" placeholder="model,num_segments,num_valid,overall_score_mean,ade_mean,fde_mean,miss_rate_mean,se_mean,ac_mean&#10;My-World-Model-v1,125,125,0.5120,0.3800,0.8500,7.50,0.4200,0.8600"></textarea>
+                </label>
+
+                <label class="field">
+                    <span class="field-label">Method <em>*</em></span>
+                    <span class="field-help">Base model or checkpoint, training data, and how the videos were generated. With several candidates per segment, say exactly how the submitted one was chosen. 10–2000 characters.</span>
+                    <textarea id="f-method" name="method" rows="4" placeholder="Base model/checkpoint, training data, and how the submitted videos were generated."></textarea>
+                </label>
+
+                <div class="field-row">
+                    <label class="field">
+                        <span class="field-label">Target-Bench training data <em>*</em></span>
+                        <span class="field-help">Any Target-Bench data used for training.</span>
+                        <select id="f-training" name="training">
+                            <option>None (zero-shot)</option>
+                            <option>The released Target-Bench fine-tuning dataset</option>
+                            <option>Other (described under Method)</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Candidates per segment <em>*</em></span>
+                        <span class="field-help">1 for a single sample; integer 1–64.</span>
+                        <input type="text" id="f-candidates" name="candidates" inputmode="numeric" maxlength="10" value="1">
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span class="field-label">Paper, code or project page <span class="optional">(optional)</span></span>
+                    <span class="field-help">Up to 4 <code>https://</code> links separated by spaces, shown next to your entry.</span>
+                    <input type="text" id="f-links" name="links" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://arxiv.org/abs/… https://github.com/…">
+                </label>
+
+                <fieldset class="declarations">
+                    <legend>2. Declarations <em>*</em></legend>
+                    <label class="check"><input type="checkbox" id="f-decl-gt"><span>No ground-truth trajectories or ground-truth videos of the evaluation segments were used to generate the submitted videos or to choose among candidates.</span></label>
+                    <label class="check"><input type="checkbox" id="f-decl-complete"><span>Each submitted run holds exactly one video per evaluation segment, no run was left out, and every selection step is described above.</span></label>
+                    <label class="check"><input type="checkbox" id="f-decl-eval"><span>The maintainers may download and re-score the videos, keep a copy for verification, and publish the re-scored results per segment.</span></label>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="run-btn">Run pre-check</button>
+                    <button type="button" class="ghost-btn" id="clear-btn">Clear</button>
+                </div>
+            </form>
+
+            <section class="submit-side" aria-labelledby="report-title">
+                <div class="submit-card report-card">
+                    <h3 id="report-title">3. Pre-check report</h3>
+                    <p id="report-status" class="report-status is-idle" role="status" aria-live="polite">Ready. Fill in the form and run the pre-check.</p>
+                    <ul id="report-list" class="report-list">
+                        <li class="check-item is-info"><strong>Public dataset &amp; pinned commit</strong><span>Confirms the dataset is public and pins the exact 40-character commit.</span></li>
+                        <li class="check-item is-info"><strong>Layout, 125 segments &amp; size limits</strong><span>1–3 runs (loose .mp4 or .tar/.zip), the 125 official segment names, ≤ 64 MiB per video, ≤ 4 GiB per run, ≤ 12 GiB in total.</span></li>
+                        <li class="check-item is-info"><strong>Issue form</strong><span>Entry name, clashes with the leaderboard, self-reported WO and the declarations, then a pre-filled GitHub issue.</span></li>
+                    </ul>
+                </div>
+
+                <div class="submit-card issue-card" id="issue-card">
+                    <h3>4. Open the GitHub issue</h3>
+                    <p id="issue-note" class="issue-note">When every check passes, a pre-filled submission issue appears here. Nothing is posted for you: you open and submit the issue yourself.</p>
+                    <div id="issue-actions" class="issue-actions" hidden>
+                        <a id="issue-form-link" class="primary-btn" target="_blank" rel="noopener noreferrer">Open pre-filled issue</a>
+                        <button type="button" class="ghost-btn" id="copy-md">Copy issue text</button>
+                    </div>
+                    <details id="issue-md-box" class="issue-md" hidden>
+                        <summary>Issue text (Markdown)</summary>
+                        <pre id="issue-md"></pre>
+                    </details>
+                </div>
+            </section>
+        </div>
+
+        <p class="submit-footnote">This page only reads public metadata from the Hugging Face API in your browser. The leaderboard numbers are computed by the maintainers on the reference machine from the videos you submit. Rules and details: <a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">submission guide</a>.</p>
+    </main>
+
+    <script src="static/js/submit-core.js"></script>
+    <script src="static/js/submit.js"></script>
+</body>
+</html>
