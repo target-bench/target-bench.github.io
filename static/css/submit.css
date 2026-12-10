@@ -532,3 +532,39 @@
         width: 100%;
     }
 }
+
+/* After you submit */
+.next-lede,
+.next-note {
+    margin: 0;
+    color: #4a4a4a;
+    font-size: 0.9rem;
+}
+
+.next-note {
+    color: #6e4b3c;
+}
+
+.next-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.5rem;
+    margin: 0.9rem 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: next;
+}
+
+.next-steps li {
+    counter-increment: next;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: #ffe9d6;
+    color: #c84612;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.next-steps li::before {
+    content: counter(next) ". ";
+}
