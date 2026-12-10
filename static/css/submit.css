@@ -59,7 +59,7 @@
     gap: 0.45rem;
 }
 
-.submit-steps li span {
+.submit-steps li > span:first-child {
     display: inline-grid;
     place-items: center;
     width: 1.45rem;
@@ -77,7 +77,7 @@
     font-weight: 700;
 }
 
-.submit-steps li.is-current span {
+.submit-steps li.is-current > span:first-child {
     border-color: #e65318;
     background: #e65318;
     color: #fff;

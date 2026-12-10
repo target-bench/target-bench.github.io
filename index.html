@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?" data-title-zh="Target-Bench：视频世界模型能不能不看地图、按语义目标规划路线？">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,8 @@
     <link rel="icon" type="image/png" href="resources/figs/icon.png">
     <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
     <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/lang.css">
+    <script src="static/js/lang.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
@@ -19,6 +21,7 @@
             <div class="title-row-2">
                 Can Video World Models Achieve Mapless Path Planning with Semantic Targets?
             </div>
+            <p class="title-zh-gloss l-zh">一句话：给视频生成模型一张眼前的画面和一个目标（比如“走到沙发旁边”），它脑补出来的视频，能不能当成一条真的能走的路线？</p>
             <div class="acceptance-badge">ECCV 2026</div>
         </div>
         
@@ -58,22 +61,22 @@
             </div>
             
             <div class="equal-contribution">
-                <sup>*</sup> Equal contribution; author order settled via Mario Kart.
+                <sup>*</sup> <span class="l-en">Equal contribution; author order settled via Mario Kart.</span><span class="l-zh">共同一作；作者顺序是打马里奥赛车决出来的。</span>
             </div>
             
             <div class="links">
-                <a href="./resources/TargetBench.pdf" target="_blank">📄 Paper</a>
+                <a href="./resources/TargetBench.pdf" target="_blank">📄 <span class="l-en">Paper</span><span class="l-zh">论文</span></a>
                 <a href="https://github.com/TUM-AVS/target-bench" target="_blank">
                     <svg class="github-icon" viewBox="0 0 16 16" width="25" height="25" fill="currentColor">
                         <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
                     </svg>
-                    Code
+                    <span class="l-en">Code</span><span class="l-zh">代码</span>
                 </a>
                 <a href="https://huggingface.co/target-bench" target="_blank">
                     <img src="static/icon/hf-logo.svg" alt="HF" class="hf-icon" width="30" height="30" style="vertical-align: middle;">
-                    Dataset
+                    <span class="l-en">Dataset</span><span class="l-zh">数据集</span>
                 </a>
-                <a href="submit.html">📤 Submit</a>
+                <a href="submit.html">📤 <span class="l-en">Submit</span><span class="l-zh">投稿</span></a>
             </div>
         </div>
     </div>
@@ -91,28 +94,31 @@
 
     <div class="container leaderboard-section" id="leaderboard">
         <div class="pipeline-step">
-            <h3>Quantitative Results</h3>
+            <h3><span class="l-en">Quantitative Results</span><span class="l-zh">实验结果</span></h3>
             <div class="step-content">
-                <p style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                <p class="l-en" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
                     <strong>World Models Comparison.</strong> We benchmark state-of-the-art video generation models (Sora, Veo, Wan series). To evaluate their planning capability, we introduce a <strong>Weighted Overall (WO) Score</strong> to quantify performance, aggregating five key metrics: <strong>Average/Final Displacement Error (ADE/FDE)</strong> for accuracy, <strong>Miss Rate (MR)</strong> for reliability, and <strong>Soft Endpoint (SE)</strong> with <strong>Approach Consistency (AC)</strong> for semantic goal adherence.
+                </p>
+                <p class="l-zh" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                    <strong>世界模型大比拼。</strong>我们把目前最强的一批视频生成模型（Sora、Veo、Wan 系列）拉来一起测，看它们生成的视频能不能当成一条走向目标的路线。为了给“规划能力”打分，我们用一个综合分 <strong>WO（Weighted Overall）</strong>，它把五个指标合在一起：<strong>ADE / FDE</strong>（整条路线和终点离真实位置差多远，看准不准）、<strong>MR</strong>（Miss Rate，没走到目标的比例，看稳不稳），以及 <strong>SE</strong>（Soft Endpoint）和 <strong>AC</strong>（Approach Consistency），看它是不是真的在朝语义目标走。
                 </p>
                 <div class="leaderboard-panel" aria-labelledby="leaderboard-title">
                     <div class="leaderboard-header">
                         <div>
-                            <h4 id="leaderboard-title">Target-Bench Leaderboard</h4>
-                            <p id="leaderboard-meta">Loading evaluation results…</p>
+                            <h4 id="leaderboard-title"><span class="l-en">Target-Bench Leaderboard</span><span class="l-zh">Target-Bench 排行榜</span></h4>
+                            <p id="leaderboard-meta"><span class="l-en">Loading evaluation results…</span><span class="l-zh">正在加载评测结果…</span></p>
                         </div>
                         <div class="leaderboard-actions">
-                            <span class="backbone-badge">Backbone: VGGT-Omega 1B / 512</span>
-                            <a class="submit-badge" href="submit.html">Submit your results</a>
+                            <span class="backbone-badge"><span class="l-en">Backbone</span><span class="l-zh">评测骨干</span>: VGGT-Omega 1B / 512</span>
+                            <a class="submit-badge" href="submit.html"><span class="l-en">Submit your results</span><span class="l-zh">提交你的结果</span></a>
                         </div>
                     </div>
                     <div class="leaderboard-table-wrap">
                         <table class="leaderboard-table">
                             <thead>
                                 <tr>
-                                    <th scope="col">Rank</th>
-                                    <th scope="col"><button type="button" data-sort="model">World model</button></th>
+                                    <th scope="col"><span class="l-en">Rank</span><span class="l-zh">排名</span></th>
+                                    <th scope="col"><button type="button" data-sort="model"><span class="l-en">World model</span><span class="l-zh">世界模型</span></button></th>
                                     <th scope="col"><button type="button" data-sort="overall_score_mean">WO ↑</button></th>
                                     <th scope="col"><button type="button" data-sort="ade_mean">ADE ↓</button></th>
                                     <th scope="col"><button type="button" data-sort="fde_mean">FDE ↓</button></th>
@@ -122,14 +128,16 @@
                                 </tr>
                             </thead>
                             <tbody id="leaderboard-body">
-                                <tr><td colspan="8" class="leaderboard-status">Loading results…</td></tr>
+                                <tr><td colspan="8" class="leaderboard-status"><span class="l-en">Loading results…</span><span class="l-zh">正在加载结果…</span></td></tr>
                             </tbody>
                         </table>
                     </div>
-                    <p class="leaderboard-note">↑ higher is better; ↓ lower is better. Click a metric header to sort. Ground-truth videos are shown as an unranked reference.</p>
-                    <p class="leaderboard-note">Every entry, including community submissions, is scored by the maintainers from the submitted videos with the official pipeline. Tags and method notes describe the setting as declared by the submitter. To submit, upload your videos to a public Hugging Face dataset, run the <a href="submit.html">submission pre-check</a>, and open the pre-filled issue it generates (<a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener">how to submit</a>).</p>
+                    <p class="leaderboard-note"><span class="l-en">↑ higher is better; ↓ lower is better. Click a metric header to sort. Ground-truth videos are shown as an unranked reference.</span><span class="l-zh">↑ 越高越好，↓ 越低越好。点表头可以按这一列排序。真实视频（ground truth）放在最上面当参照，不参与排名。</span></p>
+                    <p class="leaderboard-note l-en">Every entry, including community submissions, is scored by the maintainers from the submitted videos with the official pipeline. Tags and method notes describe the setting as declared by the submitter. To submit, upload your videos to a public Hugging Face dataset, run the <a href="submit.html">submission pre-check</a>, and open the pre-filled issue it generates (<a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener">how to submit</a>).</p>
+                    <p class="leaderboard-note l-zh">榜上每一条成绩，包括社区投稿，都是我们拿投稿的视频、用官方流程重新跑出来的。标签和方法说明是投稿人自己填的。想上榜：先把视频传到一个公开的 Hugging Face 数据集，再用<a href="submit.html">投稿预检</a>查一遍，最后打开它生成的、已经填好的 issue 提交就行（<a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener">详细规则</a>，英文）。</p>
                     <aside class="leaderboard-notification" aria-label="Numerical reproducibility note">
-                        <strong>Numerical reproducibility.</strong> CUDA and GPU changes can select different kernels and reduction orders; because floating-point arithmetic is not associative, small differences may accumulate through trajectory estimation. With identical videos, extracted frames, code, and weights, our ground-truth WO scores were 0.94759 on H100/cu126, 0.94762 on H100/cu130, and 0.94731 on Blackwell/cu130. This small numerical variation has little impact on model comparisons.
+                        <span class="l-en"><strong>Numerical reproducibility.</strong> CUDA and GPU changes can select different kernels and reduction orders; because floating-point arithmetic is not associative, small differences may accumulate through trajectory estimation. With identical videos, extracted frames, code, and weights, our ground-truth WO scores were 0.94759 on H100/cu126, 0.94762 on H100/cu130, and 0.94731 on Blackwell/cu130. This small numerical variation has little impact on model comparisons.</span>
+                        <span class="l-zh"><strong>关于数值能不能完全复现。</strong>换 CUDA 版本或换显卡时，底层可能用不同的计算方式、按不同顺序做加法；浮点数加法换个顺序结果会差一点点，这点差别在估计轨迹时会累积起来。同样的视频、抽帧、代码和权重，我们测真实视频的 WO 分别是：H100/cu126 上 0.94759，H100/cu130 上 0.94762，Blackwell/cu130 上 0.94731。差别很小，基本不影响模型之间谁好谁差。</span>
                     </aside>
                 </div>
             </div>
@@ -138,16 +146,22 @@
 
     <div class="container" style="margin-bottom: 3rem;">
         <div class="pipeline-step">
-            <h3>Overview</h3>
+            <h3><span class="l-en">Overview</span><span class="l-zh">方法概览</span></h3>
             <div class="step-content">
-                <p style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                <p class="l-zh" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                    <strong>Target-Bench 是怎么评的。</strong>整个流程分三步：1）<strong>让世界模型“想象”</strong>：给它一张当前画面和一个语义目标（比如“走到沙发旁边”），让它生成一段往前走的视频；2）<strong>时空重建</strong>：从生成的画面里把相机的位置和朝向一帧帧还原出来，也就是“它走了哪条路”；3）<strong>打分</strong>：把还原出的路线和机器人真实走的路线放在一起比。
+                </p>
+                <p class="l-en" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
                     <strong>Target-Bench Framework.</strong> The pipeline comprises three stages: 1) <strong>World Model Inference</strong> generates video predictions conditioned on a semantic target; 2) <strong>Spatial-temporal Reconstruction</strong> recovers camera poses from generated frames; 3) <strong>Evaluation</strong> compares the reconstructed path against ground truth.
                 </p>
                 <img src="resources/figs/benchmark.png" alt="Target-Bench Framework" class="pipeline-image" style="max-height: none; width: 100%;">
                 
                 <hr style="width: 100%; border: 0; border-top: 1px solid #eee; margin: 2rem 0;">
 
-                <p style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                <p class="l-zh" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                    <strong>硬件配置。</strong>数据是用一台云深处（DEEP Robotics）Lite 3 Venture 四足机器狗采的。主要传感器有两个：建图用的 <strong>Livox MID-360 激光雷达</strong>，拍画面用的 <strong>OAK-D Pro W 双目 RGB 相机</strong>。机载计算靠一块 <strong>Jetson AGX Orin</strong>，各部件之间用一个交换机连起来。
+                </p>
+                <p class="l-en" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
                     <strong>Hardware Configuration.</strong> The data collection platform is a DEEP Robotics Lite 3 Venture quadruped robot. Key sensors include a <strong>Livox MID-360 LiDAR</strong> for mapping and an <strong>OAK-D Pro W stereo RGB camera</strong> for visual data. A <strong>Jetson AGX Orin</strong> handles onboard processing, with a switch managing connections between components.
                 </p>
                 <img src="resources/figs/robot_setup.png" alt="Robot Hardware Setup" class="pipeline-image" style="max-height: none; width: 100%;">
@@ -156,31 +170,31 @@
     </div>
 
     <div class="container">
-        <h2>Dataset Interactive Demo</h2>
+        <h2><span class="l-en">Dataset Interactive Demo</span><span class="l-zh">数据集互动演示</span></h2>
         <div class="section-card">
-            <p>Compare ground truth robot navigation videos with different video generation models.</p>
+            <p><span class="l-en">Compare ground truth robot navigation videos with different video generation models.</span><span class="l-zh">左边是机器人真实走的视频和目标描述，右边可以挑两个视频生成模型，看看它们“想象”出来的画面差在哪。</span></p>
             
             <div class="sample-info">
                 <span id="sampleCounter">Sample 1 of 117</span>
             </div>
             
             <div class="controls">
-                <button id="prevBtn">◀ Previous</button>
-                <button id="playBtn">▶ Play All</button>
-                <button id="refreshBtn">🔄 Refresh</button>
-                <button id="pauseBtn">⏸ Pause All</button>
-                <button id="nextBtn">Next ▶</button>
+                <button id="prevBtn"><span class="l-en">◀ Previous</span><span class="l-zh">◀ 上一个</span></button>
+                <button id="playBtn"><span class="l-en">▶ Play All</span><span class="l-zh">▶ 全部播放</span></button>
+                <button id="refreshBtn"><span class="l-en">🔄 Refresh</span><span class="l-zh">🔄 刷新</span></button>
+                <button id="pauseBtn"><span class="l-en">⏸ Pause All</span><span class="l-zh">⏸ 全部暂停</span></button>
+                <button id="nextBtn"><span class="l-en">Next ▶</span><span class="l-zh">下一个 ▶</span></button>
             </div>
             
             <div class="video-comparison">
                 <div class="task-column">
-                    <h4>Semantic Target & Current Frame</h4>
+                    <h4><span class="l-en">Semantic Target & Current Frame</span><span class="l-zh">语义目标和当前画面</span></h4>
                     <div class="task-text" id="taskText">Loading...</div>
                     <img id="currentFrame" src="" alt="Current Frame">
                 </div>
                 
                 <div class="video-column">
-                    <h4>Model A</h4>
+                    <h4><span class="l-en">Model A</span><span class="l-zh">模型 A</span></h4>
                     <select id="modelASelect">
                         <option value="sora-2" selected>Sora 2</option>
                         <option value="veo3.1">Veo 3.1</option>
@@ -200,7 +214,7 @@
                 </div>
                 
                 <div class="video-column">
-                    <h4>Model B</h4>
+                    <h4><span class="l-en">Model B</span><span class="l-zh">模型 B</span></h4>
                     <select id="modelBSelect">
                         <option value="sora-2">Sora 2</option>
                         <option value="veo3.1">Veo 3.1</option>
@@ -223,7 +237,7 @@
     </div>
 
     <div class="container evaluation-pipeline">
-        <h2>Evaluation Pipeline</h2>
+        <h2><span class="l-en">Evaluation Pipeline</span><span class="l-zh">评测流程</span></h2>
         
         <div class="pipeline-wrapper section-card">
             <div class="pipeline-sidebar">
@@ -232,14 +246,15 @@
             
             <div class="pipeline-content">
                 <div class="pipeline-step">
-                    <h3>1. Current Frame & Semantic Task</h3>
+                    <h3><span class="l-en">1. Current Frame & Semantic Task</span><span class="l-zh">1. 当前画面和语义任务</span></h3>
                     <div class="step-content">
                         <div class="task-info">
-                            <p><strong>Task:</strong> Move next to the person and stop at the side of the sofa</p>
+                            <p class="l-en"><strong>Task:</strong> Move next to the person and stop at the side of the sofa</p>
+                            <p class="l-zh"><strong>任务：</strong>走到人旁边，停在沙发的一侧（原文：Move next to the person and stop at the side of the sofa）</p>
                         </div>
                         <div class="media-row-header">
-                            <p>Current Frame</p>
-                            <p>Ground Truth Video</p>
+                            <p><span class="l-en">Current Frame</span><span class="l-zh">当前画面</span></p>
+                            <p><span class="l-en">Ground Truth Video</span><span class="l-zh">真实视频</span></p>
                         </div>
                         <div class="media-row">
                             <img src="resources/Benchmark/sample_291_custom_segment_100_400/sample_291_custom_segment_100_400_current_frame.png" alt="Current Frame" class="pipeline-image">
@@ -252,8 +267,8 @@
         
                 <div class="pipeline-step">
                     <div class="step-header">
-                        <h3>2. World Model</h3>
-                        <button id="btnGenerate" class="action-btn">Generate</button>
+                        <h3><span class="l-en">2. World Model</span><span class="l-zh">2. 世界模型生成视频</span></h3>
+                        <button id="btnGenerate" class="action-btn"><span class="l-en">Generate</span><span class="l-zh">生成</span></button>
                     </div>
                     <div id="containerGenerate" class="result-container empty">
                         <!-- Content will be injected via JS -->
@@ -262,8 +277,8 @@
         
                 <div class="pipeline-step">
                     <div class="step-header">
-                        <h3>3. Spatial-temporal Reconstruction</h3>
-                        <button id="btnReconstruct" class="action-btn">Reconstruct</button>
+                        <h3><span class="l-en">3. Spatial-temporal Reconstruction</span><span class="l-zh">3. 时空重建</span></h3>
+                        <button id="btnReconstruct" class="action-btn"><span class="l-en">Reconstruct</span><span class="l-zh">重建</span></button>
                     </div>
                     <div id="containerReconstruct" class="result-container empty">
                         <!-- Content will be injected via JS -->
@@ -272,8 +287,8 @@
         
                 <div class="pipeline-step">
                     <div class="step-header">
-                        <h3>4. Extrinsic Extraction Path Builder</h3>
-                        <button id="btnExtract" class="action-btn">Extract</button>
+                        <h3><span class="l-en">4. Extrinsic Extraction Path Builder</span><span class="l-zh">4. 提取相机位姿，拼出路线</span></h3>
+                        <button id="btnExtract" class="action-btn"><span class="l-en">Extract</span><span class="l-zh">提取</span></button>
                     </div>
                     <div id="containerExtract" class="result-container empty">
                         <!-- Content will be injected via JS -->
@@ -282,8 +297,8 @@
         
                 <div class="pipeline-step">
                     <div class="step-header">
-                        <h3>5. Evaluation with Metrics</h3>
-                        <button id="btnEvaluate" class="action-btn">Evaluate</button>
+                        <h3><span class="l-en">5. Evaluation with Metrics</span><span class="l-zh">5. 用指标打分</span></h3>
+                        <button id="btnEvaluate" class="action-btn"><span class="l-en">Evaluate</span><span class="l-zh">评测</span></button>
                     </div>
                     <div id="containerEvaluate" class="result-container empty">
                         <!-- Content will be injected via JS -->
@@ -295,21 +310,27 @@
 
     <div class="container" style="margin-bottom: 3rem;">
         <div class="pipeline-step">
-            <h3>Quantitative Results</h3>
+            <h3><span class="l-en">Quantitative Results</span><span class="l-zh">实验结果</span></h3>
             <div class="step-content">
-                <p style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                <p class="l-en" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
                     <strong>World Models Comparison.</strong> We benchmark state-of-the-art video generation models (Sora, Veo, Wan series). To evaluate their planning capability, we introduce a <strong>Weighted Overall (WO) Score</strong> to quantify performance, aggregating five key metrics: <strong>Average/Final Displacement Error (ADE/FDE)</strong> for accuracy, <strong>Miss Rate (MR)</strong> for reliability, and <strong>Soft Endpoint (SE)</strong> with <strong>Approach Consistency (AC)</strong> for semantic goal adherence. 
                 </p>
+                <p class="l-zh" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                    <strong>世界模型大比拼。</strong>我们把目前最强的一批视频生成模型（Sora、Veo、Wan 系列）拉来一起测，看它们生成的视频能不能当成一条走向目标的路线。为了给“规划能力”打分，我们用一个综合分 <strong>WO（Weighted Overall）</strong>，它把五个指标合在一起：<strong>ADE / FDE</strong>（整条路线和终点离真实位置差多远，看准不准）、<strong>MR</strong>（Miss Rate，没走到目标的比例，看稳不稳），以及 <strong>SE</strong>（Soft Endpoint）和 <strong>AC</strong>（Approach Consistency），看它是不是真的在朝语义目标走。
+                </p>
                 <img src="resources/figs/model_compare_vggt.png" alt="Model Comparison VGGT" class="pipeline-image" style="max-height: none; width: 100%;">
-                <p class="caption" style="text-align: center; font-style: italic; margin-top: 0.5rem;">World model performance comparison with VGGT as world decoder’s spatio-temporal reconstruction tool.</p>
+                <p class="caption" style="text-align: center; font-style: italic; margin-top: 0.5rem;"><span class="l-en">World model performance comparison with VGGT as world decoder’s spatio-temporal reconstruction tool.</span><span class="l-zh">用 VGGT 当世界解码器（负责时空重建）时，各个世界模型的成绩对比。</span></p>
 
                 <hr style="width: 100%; border: 0; border-top: 1px solid #eee; margin: 2rem 0;">
 
-                <p style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                <p class="l-zh" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
+                    <strong>换个“世界解码器”会怎样。</strong>我们分别用 <strong>VGGT</strong>、<strong>SpaTracker</strong> 和 <strong>ViPE</strong> 从生成的视频里还原 3D 相机轨迹，这样就能直接拿它和真实路线比。
+                </p>
+                <p class="l-en" style="max-width: 100%; text-align: justify; font-size: 1.1rem;">
                     <strong>World Decoders Comparison.</strong> We employ <strong>VGGT</strong>, <strong>SpaTracker</strong>, and <strong>ViPE</strong> as world decoders to recover 3D camera trajectories from the generated videos, enabling direct comparison with ground truth paths.
                 </p>
                 <img src="resources/figs/overall_score_comparison.png" alt="Overall Score Comparison" class="pipeline-image" style="max-height: none; width: 100%;">
-                <p class="caption" style="text-align: center; font-style: italic; margin-top: 0.5rem;">Overall score comparison between different spatio-temporal reconstruction tools.</p>
+                <p class="caption" style="text-align: center; font-style: italic; margin-top: 0.5rem;"><span class="l-en">Overall score comparison between different spatio-temporal reconstruction tools.</span><span class="l-zh">换不同的时空重建工具时，综合分的对比。</span></p>
             </div>
         </div>
     </div>

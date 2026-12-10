@@ -33,11 +33,22 @@ function getVideoPath(model, sample) {
     return `resources/wm_videos/${model}/${sample}.mp4`;
 }
 
+// English / Chinese (static/js/lang.js); falls back to English when the switch is not loaded
+const demoText = (en, zh) => (window.TBLang ? window.TBLang.t(en, zh) : en);
+let counterIndex = 0;
+
+function renderCounter(index) {
+    counterIndex = index;
+    elements.sampleCounter.textContent = demoText(`Sample ${index + 1} of ${samples.length}`, `样本 ${index + 1} / ${samples.length}`);
+}
+
+if (window.TBLang) window.TBLang.onChange(() => renderCounter(counterIndex));
+
 async function loadSample(index) {
     const sample = samples[index];
     
     // Update counter
-    elements.sampleCounter.textContent = `Sample ${index + 1} of ${samples.length}`;
+    renderCounter(index);
     
     // Update button states
     elements.prevBtn.disabled = index === 0;
@@ -50,10 +61,11 @@ async function loadSample(index) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
         const text = await response.text();
-        elements.taskText.textContent = text.trim() || 'No description available';
+        elements.taskText.textContent = text.trim() || demoText('No description available', '暂无目标描述');
     } catch (e) {
         console.error('Error loading caption:', e);
-        elements.taskText.textContent = 'Error loading task description. Make sure you are running a local server (not opening file:// directly). Try: python3 -m http.server 8000';
+        elements.taskText.textContent = demoText('Error loading task description. Make sure you are running a local server (not opening file:// directly). Try: python3 -m http.server 8000',
+            '目标描述加载失败。请用本地服务器打开页面（不要直接打开 file://），比如：python3 -m http.server 8000');
     }
     
     // Load current frame
@@ -173,7 +185,6 @@ document.getElementById('btnGenerate').addEventListener('click', function() {
         </video>
     `;
     this.disabled = true;
-    this.textContent = "Generate";
 });
 
 document.getElementById('btnReconstruct').addEventListener('click', function() {
@@ -200,7 +211,6 @@ document.getElementById('btnReconstruct').addEventListener('click', function() {
         </model-viewer>
     `;
     this.disabled = true;
-    this.textContent = "Reconstruct";
 });
 
 document.getElementById('btnExtract').addEventListener('click', function() {
@@ -212,7 +222,6 @@ document.getElementById('btnExtract').addEventListener('click', function() {
              style="width: 100%; height: 100%;">
     `;
     this.disabled = true;
-    this.textContent = "Extract";
 });
 
 document.getElementById('btnEvaluate').addEventListener('click', function() {
@@ -224,5 +233,4 @@ document.getElementById('btnEvaluate').addEventListener('click', function() {
              style="width: 100%; height: 100%;">
     `;
     this.disabled = true;
-    this.textContent = "Evaluate";
 });

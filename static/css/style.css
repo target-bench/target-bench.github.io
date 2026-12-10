@@ -127,11 +127,16 @@ h4 { font-size: 1rem; letter-spacing: 0.5px; text-transform: uppercase; color: #
 
 .affiliations {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 30px;
+    gap: 0.4rem 30px;
     margin: 1.5rem 0 1rem 0;
     font-size: 1.2rem;
     color: #666;
+}
+
+.affiliations span {
+    white-space: nowrap;
 }
 
 .equal-contribution {
@@ -862,5 +867,17 @@ a.model-tag:hover {
 
     .leaderboard-actions {
         justify-content: flex-start;
+    }
+}
+
+/* Narrow phones: let the demo controls and step headers wrap instead of overflowing */
+@media (max-width: 600px) {
+    .controls,
+    .step-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .action-btn {
+        padding: 0.7rem 1.4rem;
     }
 }

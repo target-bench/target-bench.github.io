@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="Submit to the Target-Bench Leaderboard" data-title-zh="投稿到 Target-Bench 排行榜">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
     <link rel="stylesheet" href="static/css/style.css">
     <link rel="stylesheet" href="static/css/submit.css">
+    <link rel="stylesheet" href="static/css/lang.css">
+    <script src="static/js/lang.js"></script>
 </head>
 <body>
     <div class="header submit-header">
@@ -20,147 +22,156 @@
                     <span class="title-highlight">Target-Bench:</span>
                 </a>
             </div>
-            <div class="title-row-2">Submit to the Leaderboard</div>
-            <p class="submit-lede">Check your videos before you open a submission issue. The check runs in your browser and reads only public Hugging Face metadata: no login, no token, no video download.</p>
+            <div class="title-row-2"><span class="l-en">Submit to the Leaderboard</span><span class="l-zh">投稿到排行榜</span></div>
+            <p class="submit-lede l-en">Check your videos before you open a submission issue. The check runs in your browser and reads only public Hugging Face metadata: no login, no token, no video download.</p>
+            <p class="submit-lede l-zh">提交 issue 之前，先在这里把你的视频查一遍。检查就在你的浏览器里跑，只读 Hugging Face 上公开的信息：不用登录，不用 token，也不会下载视频。</p>
         </div>
         <div class="links">
-            <a href="./">← Website</a>
-            <a href="./#leaderboard">🏆 Leaderboard</a>
-            <a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">📘 Rules</a>
+            <a href="./">← <span class="l-en">Website</span><span class="l-zh">主页</span></a>
+            <a href="./#leaderboard">🏆 <span class="l-en">Leaderboard</span><span class="l-zh">排行榜</span></a>
+            <a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">📘 <span class="l-en">Rules</span><span class="l-zh">规则（英文）</span></a>
         </div>
     </div>
 
     <main class="container submit-main">
         <ol class="submit-steps" aria-label="Submission steps">
-            <li><span>1</span>Upload videos to Hugging Face</li>
-            <li class="is-current"><span>2</span>Pre-check</li>
-            <li><span>3</span>Open the issue</li>
-            <li><span>4</span>We re-score</li>
-            <li><span>5</span>On the board</li>
+            <li><span>1</span><span class="l-en">Upload videos to Hugging Face</span><span class="l-zh">把视频传到 Hugging Face</span></li>
+            <li class="is-current"><span>2</span><span class="l-en">Pre-check</span><span class="l-zh">预检</span></li>
+            <li><span>3</span><span class="l-en">Open the issue</span><span class="l-zh">提交 issue</span></li>
+            <li><span>4</span><span class="l-en">We re-score</span><span class="l-zh">我们重新跑分</span></li>
+            <li><span>5</span><span class="l-en">On the board</span><span class="l-zh">上榜</span></li>
         </ol>
 
         <div class="submit-grid">
             <form id="submit-form" class="submit-card" novalidate>
                 <div class="submit-card-head">
-                    <h3>1. Submission details</h3>
+                    <h3><span class="l-en">1. Submission details</span><span class="l-zh">1. 投稿信息</span></h3>
                     <div class="submit-examples">
-                        <button type="button" class="ghost-btn" id="demo-pass">Passing demo (offline)</button>
-                        <button type="button" class="ghost-btn" id="demo-fail">Failing example</button>
+                        <button type="button" class="ghost-btn" id="demo-pass"><span class="l-en">Passing demo (offline)</span><span class="l-zh">看一个通过的例子（离线）</span></button>
+                        <button type="button" class="ghost-btn" id="demo-fail"><span class="l-en">Failing example</span><span class="l-zh">看一个不通过的例子</span></button>
                     </div>
                 </div>
 
                 <label class="field">
-                    <span class="field-label">Hugging Face dataset URL <em>*</em></span>
-                    <span class="field-help">Public dataset with 125 <code>&lt;segment&gt;.mp4</code> files (top level or <code>run1/</code>…<code>run3/</code>) or 1–3 <code>.tar</code>/<code>.zip</code> archives.</span>
+                    <span class="field-label"><span class="l-en">Hugging Face dataset URL</span><span class="l-zh">Hugging Face 数据集链接</span> <em>*</em></span>
+                    <span class="field-help l-en">Public dataset with 125 <code>&lt;segment&gt;.mp4</code> files (top level or <code>run1/</code>…<code>run3/</code>) or 1–3 <code>.tar</code>/<code>.zip</code> archives.</span>
+                    <span class="field-help l-zh">公开的数据集，里面放 125 个 <code>&lt;片段名&gt;.mp4</code>（直接放在最外层，或者分到 <code>run1/</code>…<code>run3/</code> 里），也可以是 1–3 个 <code>.tar</code>/<code>.zip</code> 压缩包。</span>
                     <input type="url" id="f-dataset" name="dataset" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://huggingface.co/datasets/<user>/<repo>">
                 </label>
 
                 <label class="field">
-                    <span class="field-label">Revision, branch or commit <span class="optional">(optional)</span></span>
-                    <input type="text" id="f-revision" name="revision" maxlength="100" autocomplete="off" spellcheck="false" placeholder="main (always pinned to a 40-character commit SHA)">
+                    <span class="field-label"><span class="l-en">Revision, branch or commit</span><span class="l-zh">版本：分支名或 commit</span> <span class="optional"><span class="l-en">(optional)</span><span class="l-zh">（选填）</span></span></span>
+                    <input type="text" id="f-revision" name="revision" maxlength="100" autocomplete="off" spellcheck="false" placeholder="main (always pinned to a 40-character commit SHA)" data-zh-attr="placeholder" data-zh-placeholder="不填就用 main（会固定到具体的 40 位 commit）">
                 </label>
 
                 <div class="field-row">
                     <label class="field">
-                        <span class="field-label">Entry name <em>*</em></span>
-                        <span class="field-help">1–40 characters: A–Z, 0–9, <code>. _ + -</code></span>
+                        <span class="field-label"><span class="l-en">Entry name</span><span class="l-zh">条目名称</span> <em>*</em></span>
+                        <span class="field-help l-en">1–40 characters: A–Z, 0–9, <code>. _ + -</code></span><span class="field-help l-zh">1–40 个字符，只能用 A–Z、0–9 和 <code>. _ + -</code>，不能有空格</span>
                         <input type="text" id="f-entry" name="entry" maxlength="40" autocomplete="off" spellcheck="false" placeholder="My-World-Model-v1">
                     </label>
                     <label class="field">
-                        <span class="field-label">Organization or team <em>*</em></span>
-                        <span class="field-help">Up to 120 characters.</span>
+                        <span class="field-label"><span class="l-en">Organization or team</span><span class="l-zh">机构或团队</span> <em>*</em></span>
+                        <span class="field-help"><span class="l-en">Up to 120 characters.</span><span class="l-zh">最多 120 个字符。</span></span>
                         <input type="text" id="f-org" name="organization" maxlength="200" autocomplete="organization" placeholder="Example Robotics Lab">
                     </label>
                 </div>
 
                 <label class="field">
-                    <span class="field-label">Self-reported results <em>*</em></span>
-                    <span class="field-help">Your row of <code>model_summary_*.csv</code> from <code>python evaluation/evaluate.py --models &lt;your model&gt;</code> (VGGT-Omega backbone), at most 1500 characters.</span>
+                    <span class="field-label"><span class="l-en">Self-reported results</span><span class="l-zh">自测结果</span> <em>*</em></span>
+                    <span class="field-help l-en">Your row of <code>model_summary_*.csv</code> from <code>python evaluation/evaluate.py --models &lt;your model&gt;</code> (VGGT-Omega backbone), at most 1500 characters.</span>
+                    <span class="field-help l-zh">自己先跑一遍 <code>python evaluation/evaluate.py --models &lt;你的模型&gt;</code>（VGGT-Omega 骨干），把生成的 <code>model_summary_*.csv</code> 里表头和你那一行贴进来，最多 1500 个字符。</span>
                     <textarea id="f-results" name="results" rows="4" spellcheck="false" placeholder="model,num_segments,num_valid,overall_score_mean,ade_mean,fde_mean,miss_rate_mean,se_mean,ac_mean&#10;My-World-Model-v1,125,125,0.5120,0.3800,0.8500,7.50,0.4200,0.8600"></textarea>
                 </label>
 
                 <label class="field">
-                    <span class="field-label">Method <em>*</em></span>
-                    <span class="field-help">Base model or checkpoint, training data, and how the videos were generated. With several candidates per segment, say exactly how the submitted one was chosen. 10–2000 characters.</span>
-                    <textarea id="f-method" name="method" rows="4" placeholder="Base model/checkpoint, training data, and how the submitted videos were generated."></textarea>
+                    <span class="field-label"><span class="l-en">Method</span><span class="l-zh">方法说明</span> <em>*</em></span>
+                    <span class="field-help l-en">Base model or checkpoint, training data, and how the videos were generated. With several candidates per segment, say exactly how the submitted one was chosen. 10–2000 characters.</span>
+                    <span class="field-help l-zh">写清楚基础模型或 checkpoint、训练数据、视频是怎么生成的。如果每个片段生成了好几个候选，要说明最后交的那个是怎么挑出来的。10–2000 个字符，<strong>请用英文写</strong>，因为会原样放进 issue。</span>
+                    <textarea id="f-method" name="method" rows="4" placeholder="Base model/checkpoint, training data, and how the submitted videos were generated." data-zh-attr="placeholder" data-zh-placeholder="基础模型/checkpoint、训练数据、视频怎么生成的（请用英文写）"></textarea>
                 </label>
 
                 <div class="field-row">
                     <label class="field">
-                        <span class="field-label">Target-Bench training data <em>*</em></span>
-                        <span class="field-help">Any Target-Bench data used for training.</span>
+                        <span class="field-label"><span class="l-en">Target-Bench training data</span><span class="l-zh">用没用 Target-Bench 的数据训练</span> <em>*</em></span>
+                        <span class="field-help"><span class="l-en">Any Target-Bench data used for training.</span><span class="l-zh">训练时用到任何 Target-Bench 的数据都算。</span></span>
                         <select id="f-training" name="training">
-                            <option>None (zero-shot)</option>
-                            <option>The released Target-Bench fine-tuning dataset</option>
-                            <option>Other (described under Method)</option>
+                            <option value="None (zero-shot)" data-zh-text="没用（zero-shot）">None (zero-shot)</option>
+                            <option value="The released Target-Bench fine-tuning dataset" data-zh-text="用了官方发布的 Target-Bench 微调数据集">The released Target-Bench fine-tuning dataset</option>
+                            <option value="Other (described under Method)" data-zh-text="其他（在方法说明里写清楚）">Other (described under Method)</option>
                         </select>
                     </label>
                     <label class="field">
-                        <span class="field-label">Candidates per segment <em>*</em></span>
-                        <span class="field-help">1 for a single sample; integer 1–64.</span>
+                        <span class="field-label"><span class="l-en">Candidates per segment</span><span class="l-zh">每个片段生成几个候选</span> <em>*</em></span>
+                        <span class="field-help"><span class="l-en">1 for a single sample; integer 1–64.</span><span class="l-zh">只生成一个就填 1；整数 1–64。</span></span>
                         <input type="text" id="f-candidates" name="candidates" inputmode="numeric" maxlength="10" value="1">
                     </label>
                 </div>
 
                 <label class="field">
-                    <span class="field-label">Paper, code or project page <span class="optional">(optional)</span></span>
-                    <span class="field-help">Up to 4 <code>https://</code> links separated by spaces, shown next to your entry.</span>
+                    <span class="field-label"><span class="l-en">Paper, code or project page</span><span class="l-zh">论文、代码或项目主页</span> <span class="optional"><span class="l-en">(optional)</span><span class="l-zh">（选填）</span></span></span>
+                    <span class="field-help l-en">Up to 4 <code>https://</code> links separated by spaces, shown next to your entry.</span><span class="field-help l-zh">最多 4 个 <code>https://</code> 链接，用空格隔开，会显示在你的条目旁边。</span>
                     <input type="text" id="f-links" name="links" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://arxiv.org/abs/… https://github.com/…">
                 </label>
 
                 <fieldset class="declarations">
-                    <legend>2. Declarations <em>*</em></legend>
-                    <label class="check"><input type="checkbox" id="f-decl-gt"><span>No ground-truth trajectories or ground-truth videos of the evaluation segments were used to generate the submitted videos or to choose among candidates.</span></label>
-                    <label class="check"><input type="checkbox" id="f-decl-complete"><span>Each submitted run holds exactly one video per evaluation segment, no run was left out, and every selection step is described above.</span></label>
-                    <label class="check"><input type="checkbox" id="f-decl-eval"><span>The maintainers may download and re-score the videos, keep a copy for verification, and publish the re-scored results per segment.</span></label>
+                    <legend><span class="l-en">2. Declarations</span><span class="l-zh">2. 声明</span> <em>*</em></legend>
+                    <label class="check"><input type="checkbox" id="f-decl-gt"><span><span class="l-en">No ground-truth trajectories or ground-truth videos of the evaluation segments were used to generate the submitted videos or to choose among candidates.</span><span class="l-zh">生成投稿视频、或者从候选里挑选时，都没有用到评测片段的真实轨迹或真实视频。</span></span></label>
+                    <label class="check"><input type="checkbox" id="f-decl-complete"><span><span class="l-en">Each submitted run holds exactly one video per evaluation segment, no run was left out, and every selection step is described above.</span><span class="l-zh">每一轮（run）都正好是每个评测片段一个视频，没有漏交哪一轮，所有挑选步骤上面都写清楚了。</span></span></label>
+                    <label class="check"><input type="checkbox" id="f-decl-eval"><span><span class="l-en">The maintainers may download and re-score the videos, keep a copy for verification, and publish the re-scored results per segment.</span><span class="l-zh">同意维护者下载这些视频重新跑分、留一份用于核对，并公开每个片段重新跑出来的成绩。</span></span></label>
                 </fieldset>
 
                 <div class="form-actions">
-                    <button type="submit" class="primary-btn" id="run-btn">Run pre-check</button>
-                    <button type="button" class="ghost-btn" id="clear-btn">Clear</button>
+                    <button type="submit" class="primary-btn" id="run-btn"><span class="l-en">Run pre-check</span><span class="l-zh">开始预检</span></button>
+                    <button type="button" class="ghost-btn" id="clear-btn"><span class="l-en">Clear</span><span class="l-zh">清空</span></button>
                 </div>
             </form>
 
             <section class="submit-side" aria-labelledby="report-title">
                 <div class="submit-card report-card">
-                    <h3 id="report-title">3. Pre-check report</h3>
-                    <p id="report-status" class="report-status is-idle" role="status" aria-live="polite">Ready. Fill in the form and run the pre-check.</p>
+                    <h3 id="report-title"><span class="l-en">3. Pre-check report</span><span class="l-zh">3. 预检报告</span></h3>
+                    <p id="report-status" class="report-status is-idle" role="status" aria-live="polite"><span class="l-en">Ready. Fill in the form and run the pre-check.</span><span class="l-zh">准备好了。填好表单，点“开始预检”。</span></p>
                     <ul id="report-list" class="report-list">
-                        <li class="check-item is-info"><strong>Public dataset &amp; pinned commit</strong><span>Confirms the dataset is public and pins the exact 40-character commit.</span></li>
-                        <li class="check-item is-info"><strong>Layout, 125 segments &amp; size limits</strong><span>1–3 runs (loose .mp4 or .tar/.zip), the 125 official segment names, ≤ 64 MiB per video, ≤ 4 GiB per run, ≤ 12 GiB in total.</span></li>
-                        <li class="check-item is-info"><strong>Issue form</strong><span>Entry name, clashes with the leaderboard, self-reported WO and the declarations, then a pre-filled GitHub issue.</span></li>
+                        <li class="check-item is-info"><strong><span class="l-en">Public dataset &amp; pinned commit</span><span class="l-zh">数据集是公开的，并固定到一个 commit</span></strong><span><span class="l-en">Confirms the dataset is public and pins the exact 40-character commit.</span><span class="l-zh">确认数据集公开可读，并记下具体的 40 位 commit，之后就按这个版本评测。</span></span></li>
+                        <li class="check-item is-info"><strong><span class="l-en">Layout, 125 segments &amp; size limits</span><span class="l-zh">目录结构、125 个片段和大小限制</span></strong><span><span class="l-en">1–3 runs (loose .mp4 or .tar/.zip), the 125 official segment names, ≤ 64 MiB per video, ≤ 4 GiB per run, ≤ 12 GiB in total.</span><span class="l-zh">1–3 轮（直接放 .mp4 或打成 .tar/.zip），125 个官方片段名都要有，每个视频 ≤ 64 MiB，每轮 ≤ 4 GiB，总共 ≤ 12 GiB。</span></span></li>
+                        <li class="check-item is-info"><strong><span class="l-en">Issue form</span><span class="l-zh">issue 表单</span></strong><span><span class="l-en">Entry name, clashes with the leaderboard, self-reported WO and the declarations, then a pre-filled GitHub issue.</span><span class="l-zh">条目名、会不会和榜上已有的重名、自测 WO 和三条声明；都没问题就生成一个填好的 GitHub issue。</span></span></li>
                     </ul>
+                    <p class="report-lang-note l-zh">检查项的具体说明是英文的，和你在 issue 里看到的写法一致。</p>
                 </div>
 
                 <div class="submit-card issue-card" id="issue-card">
-                    <h3>4. Open the GitHub issue</h3>
-                    <p id="issue-note" class="issue-note">When every check passes, a pre-filled submission issue appears here. Nothing is posted for you: you open and submit the issue yourself.</p>
+                    <h3><span class="l-en">4. Open the GitHub issue</span><span class="l-zh">4. 打开 GitHub issue</span></h3>
+                    <p id="issue-note" class="issue-note"><span class="l-en">When every check passes, a pre-filled submission issue appears here. Nothing is posted for you: you open and submit the issue yourself.</span><span class="l-zh">所有检查都通过后，这里会出现一个已经填好的投稿 issue。我们不会替你发任何东西，issue 由你自己打开、自己提交。</span></p>
+                    <p class="issue-note issue-lang-note l-zh">issue 的内容保持英文：我们的自动处理是按英文模板读的。</p>
                     <div id="issue-actions" class="issue-actions" hidden>
-                        <a id="issue-form-link" class="primary-btn" target="_blank" rel="noopener noreferrer">Open pre-filled issue</a>
-                        <button type="button" class="ghost-btn" id="copy-md">Copy issue text</button>
+                        <a id="issue-form-link" class="primary-btn" target="_blank" rel="noopener noreferrer"><span class="l-en">Open pre-filled issue</span><span class="l-zh">打开填好的 issue</span></a>
+                        <button type="button" class="ghost-btn" id="copy-md"><span class="l-en">Copy issue text</span><span class="l-zh">复制 issue 内容</span></button>
                     </div>
                     <details id="issue-md-box" class="issue-md" hidden>
-                        <summary>Issue text (Markdown)</summary>
+                        <summary><span class="l-en">Issue text (Markdown)</span><span class="l-zh">issue 内容（Markdown）</span></summary>
                         <pre id="issue-md"></pre>
                     </details>
                 </div>
 
                 <div class="submit-card next-card" aria-labelledby="next-title">
-                    <h3 id="next-title">5. After you submit</h3>
-                    <p class="next-lede">Nothing else to do: your issue is picked up automatically. We check the files, evaluate your videos on our reference machine, verify the results and add them to the leaderboard. This usually takes <strong>a few days</strong>, sometimes longer when a maintainer needs to look at something.</p>
+                    <h3 id="next-title"><span class="l-en">5. After you submit</span><span class="l-zh">5. 提交之后</span></h3>
+                    <p class="next-lede l-en">Nothing else to do: your issue is picked up automatically. We check the files, evaluate your videos on our reference machine, verify the results and add them to the leaderboard. This usually takes <strong>a few days</strong>, sometimes longer when a maintainer needs to look at something.</p>
+                    <p class="next-lede l-zh">剩下的不用你管：issue 会被自动接手。我们检查文件、在参考机器上跑你的视频、核对结果，然后放上排行榜。一般要<strong>几天</strong>；如果需要维护者人工看一下，会再久一点。</p>
                     <ol class="next-steps">
-                        <li>Received</li>
-                        <li>Pre-check</li>
-                        <li>Evaluating</li>
-                        <li>Final review</li>
-                        <li>On the leaderboard</li>
+                        <li><span class="l-en">Received</span><span class="l-zh">已收到</span></li>
+                        <li><span class="l-en">Pre-check</span><span class="l-zh">预检</span></li>
+                        <li><span class="l-en">Evaluating</span><span class="l-zh">评测中</span></li>
+                        <li><span class="l-en">Final review</span><span class="l-zh">最终审核</span></li>
+                        <li><span class="l-en">On the leaderboard</span><span class="l-zh">已上榜</span></li>
                     </ol>
-                    <p class="next-note">A status comment on your issue is updated at each step, so you can follow along there. If something needs fixing, it says what.</p>
+                    <p class="next-note l-en">A status comment on your issue is updated at each step, so you can follow along there. If something needs fixing, it says what.</p>
+                    <p class="next-note l-zh">issue 下面会有一条状态评论（英文），每到一步就更新，进度在那里就能看到。有要改的地方，它会写清楚改什么。</p>
                 </div>
             </section>
         </div>
 
-        <p class="submit-footnote">This page only reads public metadata from the Hugging Face API in your browser. The leaderboard numbers are computed by the maintainers on the reference machine from the videos you submit. Rules and details: <a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">submission guide</a>.</p>
+        <p class="submit-footnote l-en">This page only reads public metadata from the Hugging Face API in your browser. The leaderboard numbers are computed by the maintainers on the reference machine from the videos you submit. Rules and details: <a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">submission guide</a>.</p>
+        <p class="submit-footnote l-zh">这个页面只在你的浏览器里读 Hugging Face API 上的公开信息。榜上的数字是维护者在参考机器上用你提交的视频跑出来的。规则和细节见<a href="https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">投稿说明</a>（英文）。</p>
     </main>
 
     <script src="static/js/submit-core.js"></script>

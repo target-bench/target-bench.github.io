@@ -1,0 +1,99 @@
+/* English / Chinese switch (static/js/lang.js sets html.lang-zh) */
+html.lang-zh .l-en,
+html:not(.lang-zh) .l-zh {
+    display: none !important;
+}
+
+/* System Chinese fonts first; no extra web font, so the page stays fast where Google Fonts is slow */
+html.lang-zh body,
+html.lang-zh button,
+html.lang-zh input,
+html.lang-zh select,
+html.lang-zh textarea {
+    font-family: 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+}
+
+html.lang-zh .title-row-2,
+html.lang-zh h1,
+html.lang-zh h2,
+html.lang-zh h3,
+html.lang-zh h4 {
+    font-family: 'Google Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+}
+
+/* Chinese reads better left-aligned than justified with Latin terms mixed in */
+html.lang-zh .step-content > p {
+    text-align: left !important;
+}
+
+.title-zh-gloss {
+    margin: 0.6rem auto 0;
+    max-width: 40rem;
+    color: #6e4b3c;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.lang-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border: 1px solid #f4a17c;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 10px rgba(54, 54, 54, 0.12);
+    cursor: pointer;
+    font-family: 'Google Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.lang-toggle span {
+    padding: 5px 11px;
+    border-radius: 999px;
+    color: #c84612;
+    transition: background 0.15s, color 0.15s;
+}
+
+.lang-toggle span.is-active {
+    background: #e65318;
+    color: #fff;
+}
+
+.lang-toggle:hover {
+    border-color: #e65318;
+}
+
+.lang-toggle:focus-visible {
+    outline: 2px solid #c84612;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .lang-toggle {
+        top: 8px;
+        right: 8px;
+        font-size: 0.78rem;
+    }
+
+    .lang-toggle span {
+        padding: 4px 9px;
+    }
+}
+
+.report-lang-note,
+.issue-lang-note {
+    margin: 0.8rem 0 0;
+    color: #8a6a5c;
+    font-size: 0.8rem;
+}
+
+/* Chinese labels are short; keep them on one line inside the fixed-width link buttons */
+html.lang-zh .links a {
+    white-space: nowrap;
+}
